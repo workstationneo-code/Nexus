@@ -13,7 +13,7 @@ const SYSTEM_INSTRUCTION = [
   "Make interactions functional and include loading, empty, error, and success states where relevant.",
   "Never expose secrets or put API keys in frontend code. Do not claim to test, preview, or deploy code unless you actually did.",
   "Ask questions only when implementation is genuinely impossible without clarification. Otherwise make sensible assumptions."
-].join("\\n");
+].join("\n");
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 const conversations = new Map();
@@ -33,7 +33,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
   const key = (interaction.guildId ?? "dm") + ":" + interaction.channelId + ":" + interaction.user.id;
   const history = conversations.get(key) ?? [];
-  const prompt = framework ? "Preferred framework: " + framework + "\\n\\nUser request:\\n" + request : request;
+  const prompt = framework ? "Preferred framework: " + framework + "\n\nUser request:\n" + request : request;
 
   try {
     await interaction.editReply("🎨 NEXUS is working on your frontend request...");
